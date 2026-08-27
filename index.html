@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AromaShop - Perfumes Elegantes</title>
+
+  <style>
+    /* estilos generales */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background-color: #fdfaf7;
+      color: #2c2c2c;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* encabezado */
+    header {
+      background-color: #fff;
+      border-bottom: 1px solid #e8ddd4;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      letter-spacing: 4px;
+      color: #b89a6e;
+      font-weight: normal;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      margin-left: 22px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #5a4a3a;
+      font-family: Arial, sans-serif;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #b89a6e;
+    }
+
+    /* carrusel */
+    .carrusel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carrusel-slides {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 100px 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .slide-1 { background: linear-gradient(135deg, #f5ede3, #eeddd0); }
+    .slide-2 { background: linear-gradient(135deg, #e8e4f0, #d8cfe8); }
+    .slide-3 { background: linear-gradient(135deg, #f0ece4, #e2d8c8); }
+
+    .slide h2 {
+      font-size: 38px;
+      font-weight: normal;
+      color: #3a2e24;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      max-width: 540px;
+    }
+
+    .slide p {
+      font-size: 15px;
+      color: #6b5a48;
+      margin-bottom: 30px;
+      max-width: 440px;
+      line-height: 1.8;
+      font-family: Arial, sans-serif;
+    }
+
+    .btn-primario {
+      background-color: #b89a6e;
+      color: #fff;
+      border: none;
+      padding: 13px 34px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primario:hover {
+      background-color: #9e8257;
+    }
+
+    .carrusel-puntos {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+
+    .punto {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #c9b89e;
+      cursor: pointer;
+    }
+
+    .punto.activo {
+      background-color: #b89a6e;
+    }
+
+    .carrusel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255,255,255,0.6);
+      border: none;
+      font-size: 20px;
+      padding: 10px 16px;
+      cursor: pointer;
+      color: #5a4a3a;
+      border-radius: 2px;
+    }
+
+    .carrusel-btn:hover {
+      background-color: rgba(255,255,255,0.9);
+    }
+
+    .btn-anterior { left: 16px; }
+    .btn-siguiente { right: 16px; }
+
+    /* separador visual entre secciones */
+    .separador {
+      width: 100%;
+      height: 1px;
+      background-color: #ece4db;
+    }
+
+    /* fondo alternado para secciones */
+    .fondo-claro  { background-color: #fdfaf7; }
+    .fondo-blanco { background-color: #ffffff; }
+    .fondo-beige  { background-color: #faf5ef; }
+    .fondo-lila   { background-color: #f5f3fa; }
+    .fondo-calido { background-color: #fdf6ec; }
+
+    /* contenedor comun para todas las secciones */
+    .seccion-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 72px 40px;
+    }
+
+    .titulo-seccion {
+      font-size: 21px;
+      font-weight: normal;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #3a2e24;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo-seccion {
+      font-size: 14px;
+      color: #8a7a6a;
+      font-family: Arial, sans-serif;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .linea-dorada {
+      width: 48px;
+      height: 2px;
+      background-color: #b89a6e;
+      margin-bottom: 36px;
+    }
+
+    /* seccion bienvenida */
+    .inicio-texto {
+      font-size: 15px;
+      color: #5a4a3a;
+      line-height: 1.9;
+      max-width: 680px;
+      font-family: Arial, sans-serif;
+      margin-bottom: 36px;
+    }
+
+    .categorias-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .etiqueta {
+      background-color: #fff;
+      border: 1px solid #d9cfc4;
+      color: #5a4a3a;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* grid de tarjetas de perfume */
+    .grid-perfumes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 22px;
+    }
+
+    .tarjeta {
+      background-color: #fff;
+      border: 1px solid #ece4db;
+      border-radius: 6px;
+      padding: 22px 18px;
+      box-shadow: 0 2px 8px rgba(180, 150, 110, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tarjeta-categoria {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b89a6e;
+      font-family: Arial, sans-serif;
+    }
+
+    .tarjeta-nombre {
+      font-size: 16px;
+      color: #3a2e24;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+
+    .tarjeta-marca {
+      font-size: 11px;
+      color: #a08878;
+      font-family: Arial, sans-serif;
+      font-style: italic;
+    }
+
+    .tarjeta-descripcion {
+      font-size: 12px;
+      color: #7a6a5a;
+      line-height: 1.6;
+      font-family: Arial, sans-serif;
+    }
+
+    .tarjeta-precio {
+      font-size: 15px;
+      color: #b89a6e;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .btn-comprar {
+      margin-top: 8px;
+      background-color: transparent;
+      border: 1px solid #b89a6e;
+      color: #b89a6e;
+      padding: 9px 0;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      width: 100%;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .btn-comprar:hover {
+      background-color: #b89a6e;
+      color: #fff;
+    }
+
+    /* subseccion de genero: titulos con linea lateral */
+    .subtitulo-genero {
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #3a2e24;
+      font-family: Arial, sans-serif;
+      border-left: 3px solid #b89a6e;
+      padding-left: 12px;
+      margin-bottom: 22px;
+      margin-top: 48px;
+    }
+
+    .subtitulo-genero:first-of-type {
+      margin-top: 0;
+    }
+
+    /* seccion de temporada */
+    .grid-temporada {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .tarjeta-temporada {
+      border-radius: 6px;
+      padding: 28px 24px;
+      border: 1px solid transparent;
+    }
+
+    .temporada-calor {
+      background-color: #fff8ef;
+      border-color: #f0d8b0;
+    }
+
+    .temporada-frio {
+      background-color: #eff4fc;
+      border-color: #c0d0e8;
+    }
+
+    .temporada-trabajo {
+      background-color: #f2f2f2;
+      border-color: #d4d0cc;
+    }
+
+    .temporada-icono {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .temporada-titulo {
+      font-size: 16px;
+      color: #3a2e24;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .temporada-texto {
+      font-size: 13px;
+      color: #7a6a5a;
+      line-height: 1.7;
+      font-family: Arial, sans-serif;
+      margin-bottom: 16px;
+    }
+
+    .temporada-perfumes {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .temporada-item {
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      color: #5a4a3a;
+      padding: 6px 10px;
+      background-color: rgba(255,255,255,0.7);
+      border-radius: 3px;
+    }
+
+    .temporada-item span {
+      color: #b89a6e;
+      font-style: italic;
+    }
+
+    /* seccion de ofertas */
+    .grid-ofertas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .oferta-tarjeta {
+      background-color: #fff;
+      border: 1px solid #ece4db;
+      border-left: 4px solid #b89a6e;
+      border-radius: 4px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 8px rgba(180, 150, 110, 0.06);
+    }
+
+    .oferta-titulo {
+      font-size: 16px;
+      color: #3a2e24;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .oferta-texto {
+      font-size: 13px;
+      color: #7a6a5a;
+      line-height: 1.6;
+      font-family: Arial, sans-serif;
+    }
+
+    /* seccion de contacto */
+    .contacto-caja {
+      background-color: #fff;
+      border: 1px solid #ece4db;
+      border-radius: 6px;
+      padding: 40px;
+      max-width: 520px;
+    }
+
+    .contacto-fila {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      color: #5a4a3a;
+    }
+
+    .contacto-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b89a6e;
+      min-width: 80px;
+    }
+
+    .contacto-frase {
+      font-size: 15px;
+      color: #3a2e24;
+      letter-spacing: 2px;
+      font-style: italic;
+      border-top: 1px solid #ece4db;
+      padding-top: 22px;
+    }
+
+    /* boton flotante de whatsapp */
+    .btn-whatsapp {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background-color: #25d366;
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+      z-index: 200;
+      transition: background-color 0.2s;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1db954;
+    }
+
+    /* pie de pagina */
+    footer {
+      background-color: #2c2218;
+      color: #c9b89e;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav a {
+        margin-left: 12px;
+        font-size: 11px;
+      }
+
+      .slide {
+        padding: 60px 24px;
+      }
+
+      .slide h2 {
+        font-size: 24px;
+      }
+
+      .seccion-wrap {
+        padding: 50px 20px;
+      }
+
+      .contacto-caja {
+        padding: 28px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- encabezado -->
+  <header>
+    <div class="logo">AromaShop</div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#mujer">Mujer</a>
+      <a href="#hombre">Hombre</a>
+      <a href="#temporada">Temporada</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- carrusel principal -->
+  <div class="carrusel">
+    <div class="carrusel-slides" id="slides">
+
+      <div class="slide slide-1">
+        <h2>Perfumes elegantes para toda ocasion</h2>
+        <p>Descubre fragancias que hablan por ti. Cada aroma es una experiencia unica, creada para momentos que se recuerdan.</p>
+        <a href="#mujer"><button class="btn-primario">Ver perfumes</button></a>
+      </div>
+
+      <div class="slide slide-2">
+        <h2>Fragancias para hombre y mujer</h2>
+        <p>Una coleccion cuidadosamente seleccionada para cada personalidad. Encuentra tu fragancia ideal entre nuestra variedad exclusiva.</p>
+        <a href="#hombre"><button class="btn-primario">Ver perfumes</button></a>
+      </div>
+
+      <div class="slide slide-3">
+        <h2>Ofertas especiales en perfumes seleccionados</h2>
+        <p>Aprovecha nuestras promociones y lleva a casa un aroma que te acompane en cada momento de tu vida.</p>
+        <a href="#ofertas"><button class="btn-primario">Ver perfumes</button></a>
+      </div>
+
+    </div>
+
+    <button class="carrusel-btn btn-anterior" onclick="moverSlide(-1)">&#8592;</button>
+    <button class="carrusel-btn btn-siguiente" onclick="moverSlide(1)">&#8594;</button>
+
+    <div class="carrusel-puntos" id="puntos">
+      <div class="punto activo" onclick="irASlide(0)"></div>
+      <div class="punto" onclick="irASlide(1)"></div>
+      <div class="punto" onclick="irASlide(2)"></div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de bienvenida -->
+  <div class="fondo-blanco" id="inicio">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Bienvenida</p>
+      <div class="linea-dorada"></div>
+      <p class="inicio-texto">
+        AromaShop es una tienda de perfumes creada para ofrecer fragancias elegantes, frescas y modernas para cada estilo y ocasion. Creemos que el aroma correcto puede transformar tu dia, tu estado de animo y la imagen que proyectas al mundo. Contamos con una amplia coleccion de marcas reconocidas y fragancias exclusivas para hombre, mujer y uso diario.
+      </p>
+      <div class="categorias-lista">
+        <span class="etiqueta">Perfumes para mujer</span>
+        <span class="etiqueta">Perfumes para hombre</span>
+        <span class="etiqueta">Perfumes juveniles</span>
+        <span class="etiqueta">Fragancias elegantes</span>
+        <span class="etiqueta">Para el trabajo</span>
+        <span class="etiqueta">Para el calor</span>
+        <span class="etiqueta">Para el frio</span>
+        <span class="etiqueta">Ofertas especiales</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de perfumes para mujer -->
+  <div class="fondo-beige" id="mujer">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Perfumes para mujer</p>
+      <p class="subtitulo-seccion">Fragancias florales, dulces y elegantes para cada estilo femenino</p>
+      <div class="linea-dorada"></div>
+      <div class="grid-perfumes">
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Floral</span>
+          <p class="tarjeta-nombre">La Vie Est Belle</p>
+          <p class="tarjeta-marca">inspirado en Lancome</p>
+          <p class="tarjeta-descripcion">Iris, praline y vainilla en una fragancia dulce y radiante que celebra la belleza de vivir.</p>
+          <p class="tarjeta-precio">L. 1,350</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20La%20Vie%20Est%20Belle"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Oriental</span>
+          <p class="tarjeta-nombre">Black Opium</p>
+          <p class="tarjeta-marca">inspirado en YSL</p>
+          <p class="tarjeta-descripcion">Cafe negro, vainilla y flores blancas. Intensa, adictiva y perfecta para la noche.</p>
+          <p class="tarjeta-precio">L. 1,480</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Black%20Opium"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Fresco</span>
+          <p class="tarjeta-nombre">Chance Eau Tendre</p>
+          <p class="tarjeta-marca">inspirado en Chanel</p>
+          <p class="tarjeta-descripcion">Pomelo, jazmín y cedro blanco. Ligera, femenina y perfecta para el dia a dia.</p>
+          <p class="tarjeta-precio">L. 1,280</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Chance%20Eau%20Tendre"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Dulce</span>
+          <p class="tarjeta-nombre">Velvet Rose</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Rosa turca, frambuesa y pachuli. Sensual y aterciopelada para la mujer que deja huella.</p>
+          <p class="tarjeta-precio">L. 1,100</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Velvet%20Rose"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Floral</span>
+          <p class="tarjeta-nombre">Flor de Luna</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Jazmin nocturno, peonia y musgo blanco. Delicado y mistico para noches especiales.</p>
+          <p class="tarjeta-precio">L. 940</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Flor%20de%20Luna"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Dulce</span>
+          <p class="tarjeta-nombre">Vainilla Suave</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Vainilla cremosa y caramelo suave. Calido, femenino y envolvente para cualquier hora.</p>
+          <p class="tarjeta-precio">L. 820</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Vainilla%20Suave"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Fresco</span>
+          <p class="tarjeta-nombre">Daisy</p>
+          <p class="tarjeta-marca">inspirado en Marc Jacobs</p>
+          <p class="tarjeta-descripcion">Fresa silvestre, violeta y musgo. Juvenil, alegre y llena de vida para el uso diario.</p>
+          <p class="tarjeta-precio">L. 990</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Daisy"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Floral</span>
+          <p class="tarjeta-nombre">Mon Paris</p>
+          <p class="tarjeta-marca">inspirado en YSL</p>
+          <p class="tarjeta-descripcion">Fresa, peonia y pachuli blanco. Romantica y parisina, ideal para salidas especiales.</p>
+          <p class="tarjeta-precio">L. 1,200</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Mon%20Paris"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Juvenil</span>
+          <p class="tarjeta-nombre">Sweet Dreams</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Algodon de azucar, pera madura y musgo suave. Dulce y romantica para el dia a dia.</p>
+          <p class="tarjeta-precio">L. 720</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Sweet%20Dreams"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Floral</span>
+          <p class="tarjeta-nombre">Rosa Elegante</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Rosa fresca y almizcle blanco en una fragancia suave y refinada para toda ocasion.</p>
+          <p class="tarjeta-precio">L. 890</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Rosa%20Elegante"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Frutal</span>
+          <p class="tarjeta-nombre">Brisa Dulce</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Melocoton, flores silvestres y frambuesa. Ligera y afrutada, perfecta para el calor.</p>
+          <p class="tarjeta-precio">L. 750</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Brisa%20Dulce"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Elegante</span>
+          <p class="tarjeta-nombre">Miss Dior</p>
+          <p class="tarjeta-marca">inspirado en Dior</p>
+          <p class="tarjeta-descripcion">Mandarina, peonia y rosa de Grasse. Refinada y clasica, un icono de la elegancia femenina.</p>
+          <p class="tarjeta-precio">L. 1,390</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Miss%20Dior"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Mujer - Sensual</span>
+          <p class="tarjeta-nombre">Idole</p>
+          <p class="tarjeta-marca">inspirado en Lancome</p>
+          <p class="tarjeta-descripcion">Rosa, musgo y notas amaderadas. Elegante, moderna y perfecta para mujeres con caracter.</p>
+          <p class="tarjeta-precio">L. 1,260</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Idole"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de perfumes para hombre -->
+  <div class="fondo-claro" id="hombre">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Perfumes para hombre</p>
+      <p class="subtitulo-seccion">Fragancias amaderadas, frescas y elegantes para cada tipo de hombre</p>
+      <div class="linea-dorada"></div>
+      <div class="grid-perfumes">
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Fresco</span>
+          <p class="tarjeta-nombre">Sauvage</p>
+          <p class="tarjeta-marca">inspirado en Dior</p>
+          <p class="tarjeta-descripcion">Bergamota de Calabria, pimienta y ambroxan. Masculino, fresco y de larga duracion.</p>
+          <p class="tarjeta-precio">L. 1,580</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Sauvage"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Amaderado</span>
+          <p class="tarjeta-nombre">Bleu de Chanel</p>
+          <p class="tarjeta-marca">inspirado en Chanel</p>
+          <p class="tarjeta-descripcion">Citricos, cedro y sandalo. Sofisticado y libre, para el hombre que define su propio camino.</p>
+          <p class="tarjeta-precio">L. 1,650</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Bleu%20de%20Chanel"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Acuatico</span>
+          <p class="tarjeta-nombre">Acqua di Gio</p>
+          <p class="tarjeta-marca">inspirado en Armani</p>
+          <p class="tarjeta-descripcion">Mar mediterraneo, bergamota y musgo. Fresco, limpio e iconico para el uso diario.</p>
+          <p class="tarjeta-precio">L. 1,420</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Acqua%20di%20Gio"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Oriental</span>
+          <p class="tarjeta-nombre">Royal Oud</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Oud real, rosa persa y especias orientales. Imponente y lujoso, presencia inigualable.</p>
+          <p class="tarjeta-precio">L. 1,480</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Royal%20Oud"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Elegante</span>
+          <p class="tarjeta-nombre">Black Gentleman</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Bergamota, cuero y musgo de roble. Para el hombre seguro de si mismo en todo momento.</p>
+          <p class="tarjeta-precio">L. 1,280</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Black%20Gentleman"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Clasico</span>
+          <p class="tarjeta-nombre">Aroma Clasico</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Lavanda, vetiver y fondo amaderado. Tradicional y refinado, un clasico intemporal.</p>
+          <p class="tarjeta-precio">L. 980</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Aroma%20Clasico"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Acuatico</span>
+          <p class="tarjeta-nombre">Blue Ocean</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Sal marina, cedro humedo y brisa de citricos. Fresco y oceanico para cualquier dia.</p>
+          <p class="tarjeta-precio">L. 860</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Blue%20Ocean"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Especiado</span>
+          <p class="tarjeta-nombre">1 Million</p>
+          <p class="tarjeta-marca">inspirado en Paco Rabanne</p>
+          <p class="tarjeta-descripcion">Pomelo, canela y cuero. Llamativo, atrevido y perfecto para salir a brillar de noche.</p>
+          <p class="tarjeta-precio">L. 1,350</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%201%20Million"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Amaderado</span>
+          <p class="tarjeta-nombre">Noche Intensa</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Sandalo oscuro y especias calidas. Profundo y sensual para noches que se recuerdan.</p>
+          <p class="tarjeta-precio">L. 1,150</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Noche%20Intensa"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Fresco</span>
+          <p class="tarjeta-nombre">Invictus</p>
+          <p class="tarjeta-marca">inspirado en Paco Rabanne</p>
+          <p class="tarjeta-descripcion">Pomelo, laurel y ambar. Energico, deportivo y con una presencia que no pasa desapercibida.</p>
+          <p class="tarjeta-precio">L. 1,300</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Invictus"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Amaderado</span>
+          <p class="tarjeta-nombre">Amber Night</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Ambar dorado, incienso y vainilla especiada. Rico y calido para noches elegantes.</p>
+          <p class="tarjeta-precio">L. 1,050</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Amber%20Night"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Hombre - Fresco</span>
+          <p class="tarjeta-nombre">L'Homme</p>
+          <p class="tarjeta-marca">inspirado en YSL</p>
+          <p class="tarjeta-descripcion">Jengibre, salvia y cedro. Limpio, moderno y perfecto para el hombre urbano de hoy.</p>
+          <p class="tarjeta-precio">L. 1,190</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20L%27Homme"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de unisex -->
+  <div class="fondo-lila" id="unisex">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Fragancias unisex</p>
+      <p class="subtitulo-seccion">Perfumes para todos, sin etiquetas, solo buen aroma</p>
+      <div class="linea-dorada"></div>
+      <div class="grid-perfumes">
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Unisex - Citrico</span>
+          <p class="tarjeta-nombre">Citrus Gold</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Limon siciliano, naranja amarga y jengibre dorado. Brillante, energico y muy fresco.</p>
+          <p class="tarjeta-precio">L. 800</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Citrus%20Gold"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Unisex - Marino</span>
+          <p class="tarjeta-nombre">Aqua Fresh</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Menta acuatica y citricos vivaces. Sensacion de frescura total desde la manana.</p>
+          <p class="tarjeta-precio">L. 870</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Aqua%20Fresh"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Unisex - Verde</span>
+          <p class="tarjeta-nombre">Fresh Day</p>
+          <p class="tarjeta-marca">coleccion AromaShop</p>
+          <p class="tarjeta-descripcion">Te verde, limon fresco y bambu. Limpio, ligero y perfecto para comenzar el dia.</p>
+          <p class="tarjeta-precio">L. 790</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Fresh%20Day"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Unisex - Amaderado</span>
+          <p class="tarjeta-nombre">CK One</p>
+          <p class="tarjeta-marca">inspirado en Calvin Klein</p>
+          <p class="tarjeta-descripcion">Te verde, bergamota y musgo. El clasico unisex que nunca pasa de moda para el dia a dia.</p>
+          <p class="tarjeta-precio">L. 920</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20CK%20One"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+        <div class="tarjeta">
+          <span class="tarjeta-categoria">Unisex - Floral</span>
+          <p class="tarjeta-nombre">Narciso</p>
+          <p class="tarjeta-marca">inspirado en Narciso Rodriguez</p>
+          <p class="tarjeta-descripcion">Almizcle blanco, cedro y notas florales. Sutil, discreto y de larga duracion sobre la piel.</p>
+          <p class="tarjeta-precio">L. 1,150</p>
+          <a href="https://wa.me/50499456011?text=Hola,%20me%20interesa%20Narciso"><button class="btn-comprar">Comprar</button></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de temporada -->
+  <div class="fondo-calido" id="temporada">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Perfumes por temporada</p>
+      <p class="subtitulo-seccion">El aroma correcto para cada clima y momento del ano</p>
+      <div class="linea-dorada"></div>
+      <div class="grid-temporada">
+
+        <div class="tarjeta-temporada temporada-calor">
+          <div class="temporada-icono">&#9728;</div>
+          <p class="temporada-titulo">Para el calor</p>
+          <p class="temporada-texto">Fragancias ligeras, frescas y acuaticas que resisten el calor y se mantienen agradables todo el dia sin resultar pesadas.</p>
+          <div class="temporada-perfumes">
+            <div class="temporada-item">Acqua di Gio <span>acuatico, marino</span></div>
+            <div class="temporada-item">Aqua Fresh <span>citrico, fresco</span></div>
+            <div class="temporada-item">Chance Eau Tendre <span>floral, ligero</span></div>
+            <div class="temporada-item">Citrus Gold <span>citrico, energico</span></div>
+            <div class="temporada-item">Brisa Dulce <span>frutal, suave</span></div>
+            <div class="temporada-item">Fresh Day <span>verde, limpio</span></div>
+          </div>
+        </div>
+
+        <div class="tarjeta-temporada temporada-frio">
+          <div class="temporada-icono">&#10052;</div>
+          <p class="temporada-titulo">Para el frio</p>
+          <p class="temporada-texto">Fragancias calidas, amaderadas y especiadas que envuelven el cuerpo y se potencian con las temperaturas bajas.</p>
+          <div class="temporada-perfumes">
+            <div class="temporada-item">Black Opium <span>cafe, vainilla</span></div>
+            <div class="temporada-item">Royal Oud <span>oud, especias</span></div>
+            <div class="temporada-item">Amber Night <span>ambar, incienso</span></div>
+            <div class="temporada-item">1 Million <span>especiado, cuero</span></div>
+            <div class="temporada-item">Noche Intensa <span>sandalo, calido</span></div>
+            <div class="temporada-item">Vainilla Suave <span>dulce, cremoso</span></div>
+          </div>
+        </div>
+
+        <div class="tarjeta-temporada temporada-trabajo">
+          <div class="temporada-icono">&#128188;</div>
+          <p class="temporada-titulo">Para el trabajo</p>
+          <p class="temporada-texto">Fragancias discretas, limpias y profesionales que proyectan confianza sin resultar invasivas en espacios cerrados.</p>
+          <div class="temporada-perfumes">
+            <div class="temporada-item">Bleu de Chanel <span>amaderado, limpio</span></div>
+            <div class="temporada-item">L'Homme <span>fresco, moderno</span></div>
+            <div class="temporada-item">Daisy <span>suave, discreto</span></div>
+            <div class="temporada-item">CK One <span>neutro, clasico</span></div>
+            <div class="temporada-item">Narciso <span>almizcle, sutil</span></div>
+            <div class="temporada-item">Aroma Clasico <span>lavanda, seco</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de ofertas -->
+  <div class="fondo-blanco" id="ofertas">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Ofertas</p>
+      <p class="subtitulo-seccion">Promociones especiales por tiempo limitado</p>
+      <div class="linea-dorada"></div>
+      <div class="grid-ofertas">
+
+        <div class="oferta-tarjeta">
+          <p class="oferta-titulo">10% de descuento</p>
+          <p class="oferta-texto">Obtén un 10% de descuento en perfumes seleccionados de nuestra coleccion. Valido por tiempo limitado. Escríbenos para conocer cuales aplican.</p>
+        </div>
+
+        <div class="oferta-tarjeta">
+          <p class="oferta-titulo">Envio dentro de la ciudad</p>
+          <p class="oferta-texto">Realizamos envios directamente a tu puerta dentro de la ciudad. Rapido, seguro y con atencion personalizada por WhatsApp.</p>
+        </div>
+
+        <div class="oferta-tarjeta">
+          <p class="oferta-titulo">Combos especiales para regalo</p>
+          <p class="oferta-texto">Arma tu combo con dos o mas perfumes y obtén un precio especial. Perfecto para cumpleanos, aniversarios o cualquier ocasion.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="separador"></div>
+
+  <!-- seccion de contacto -->
+  <div class="fondo-beige" id="contacto">
+    <div class="seccion-wrap">
+      <p class="titulo-seccion">Contacto</p>
+      <div class="linea-dorada"></div>
+      <div class="contacto-caja">
+        <div class="contacto-fila">
+          <div class="contacto-item">
+            <span class="contacto-label">WhatsApp</span>
+            <span>99456011</span>
+          </div>
+          <div class="contacto-item">
+            <span class="contacto-label">Correo</span>
+            <span>aromashophn504@org</span>
+          </div>
+        </div>
+        <p class="contacto-frase">Fragancias que combinan con tu estilo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- boton flotante de whatsapp -->
+  <a class="btn-whatsapp" href="https://wa.me/50499456011" target="_blank">WhatsApp</a>
+
+  <!-- pie de pagina -->
+  <footer>
+    <p>Hecho por Dayana Lopez, III BTP INFORMATICA</p>
+  </footer>
+
+  <!-- javascript del carrusel -->
+  <script>
+    // variables del carrusel
+    var slideActual = 0;
+    var totalSlides = 3;
+    var intervalo;
+
+    // mueve el carrusel segun la direccion dada
+    function moverSlide(direccion) {
+      slideActual += direccion;
+      if (slideActual >= totalSlides) slideActual = 0;
+      if (slideActual < 0) slideActual = totalSlides - 1;
+      aplicarSlide();
+    }
+
+    // va directo a un slide por su indice
+    function irASlide(indice) {
+      slideActual = indice;
+      aplicarSlide();
+    }
+
+    // aplica la posicion y actualiza los puntos indicadores
+    function aplicarSlide() {
+      var contenedor = document.getElementById('slides');
+      contenedor.style.transform = 'translateX(-' + (slideActual * 100) + '%)';
+
+      var puntos = document.querySelectorAll('.punto');
+      for (var i = 0; i < puntos.length; i++) {
+        puntos[i].classList.remove('activo');
+      }
+      puntos[slideActual].classList.add('activo');
+    }
+
+    // avance automatico cada 5 segundos
+    intervalo = setInterval(function () {
+      moverSlide(1);
+    }, 5000);
+  </script>
+
+</body>
+</html>
